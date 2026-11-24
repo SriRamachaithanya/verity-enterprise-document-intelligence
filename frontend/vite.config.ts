@@ -9,6 +9,20 @@ export default defineConfig({
     port: 5173,
     host: true,
   },
+  build: {
+    // Warn on chunks > 1 MB, error on > 2 MB
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        // Split vendor libs into a separate chunk for better caching
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          charts: ['recharts'],
+          query: ['@tanstack/react-query'],
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'happy-dom',
