@@ -3,6 +3,7 @@ from threading import RLock
 from typing import Any
 
 from src.compliance.engine import ComplianceIntelligenceEngine
+from src.compliance.llm_judge import default_judge
 from src.indexing.embedding_service import EmbeddingService
 from src.indexing.hybrid_search import HybridSearchEngine
 from src.knowledge.graph_service import KnowledgeGraphService
@@ -68,6 +69,7 @@ def get_compliance_engine() -> ComplianceIntelligenceEngine:
             _compliance_engine = ComplianceIntelligenceEngine(
                 db=get_db(),
                 hybrid_engine=get_hybrid_search(),
+                judge=default_judge(),
             )
         return _compliance_engine
 

@@ -1,0 +1,18 @@
+[
+ {"source": "Passwords must be at least 14 characters long.", "answer": "Passwords need at least 14 characters [1].", "ok": true},
+ {"source": "Passwords must be at least 14 characters long.", "answer": "Passwords need at least 8 characters [1].", "ok": false},
+ {"source": "Passwords must be at least 14 characters long.", "answer": "Passwords must be long and changed every month [1].", "ok": false},
+ {"source": "Databases are backed up every night and copies are kept for 35 days.", "answer": "Backups run nightly and are kept for 35 days [1].", "ok": true},
+ {"source": "Databases are backed up every night and copies are kept for 35 days.", "answer": "Backups are stored in a second region [1].", "ok": false},
+ {"source": "All public endpoints accept TLS 1.2 or newer.", "answer": "Public endpoints require TLS 1.2 or newer [1].", "ok": true},
+ {"source": "All public endpoints accept TLS 1.2 or newer.", "answer": "Public endpoints require TLS 1.2 [2].", "ok": false},
+ {"source": "We do not enforce multi-factor authentication.", "answer": "Multi-factor authentication is enforced [1].", "ok": false},
+ {"source": "We do not enforce multi-factor authentication.", "answer": "Multi-factor authentication is not enforced [1].", "ok": true},
+ {"source": "Each production change needs one peer approval.", "answer": "A change needs approval from one peer [1].", "ok": true},
+ {"source": "Each production change needs one peer approval.", "answer": "A change needs approval from the security team [1].", "ok": false},
+ {"source": "Every employee completes security training when hired and again each year.", "answer": "Staff are trained when they join and then yearly [1].", "ok": true},
+ {"source": "Every employee completes security training when hired and again each year.", "answer": "Staff are trained only when they join [1].", "ok": false},
+ {"source": "The on-call engineer acknowledges a critical incident within 15 minutes.", "answer": "Critical incidents are acknowledged within 15 minutes [1].", "ok": true},
+ {"source": "The on-call engineer acknowledges a critical incident within 15 minutes.", "answer": "Critical incidents are fully resolved within 15 minutes [1].", "ok": false},
+ {"source": "An outside firm performs a penetration test once a year.", "answer": "An external firm tests for weaknesses annually.", "ok": false}
+]

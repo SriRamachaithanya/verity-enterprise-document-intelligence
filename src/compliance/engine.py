@@ -5,6 +5,7 @@ from typing import Any
 from src.compliance.assessment import ComplianceAssessmentEngine
 from src.compliance.evidence_classifier import EvidenceClassifier
 from src.compliance.gap_analyzer import GapAnalyzer
+from src.compliance.llm_judge import LLMJudge
 from src.compliance.models import (
     ComplianceAssessmentResult,
     HistoricalAssessmentDiff,
@@ -28,12 +29,13 @@ class ComplianceIntelligenceEngine:
         self,
         db: DatabaseManager,
         hybrid_engine: HybridSearchEngine,
+        judge: LLMJudge | None = None,
     ) -> None:
         self.db = db
         self.hybrid_engine = hybrid_engine
         self.classifier = EvidenceClassifier()
         self.requirement_mapper = RequirementMapper(hybrid_engine, self.classifier)
-        self.assessment_engine = ComplianceAssessmentEngine()
+        self.assessment_engine = ComplianceAssessmentEngine(judge)
         self.gap_analyzer = GapAnalyzer()
         self.remediation_planner = RemediationPlanner()
 
@@ -82,10 +84,12 @@ class ComplianceIntelligenceEngine:
                 req=req,
                 top_k=5,
                 allowed_document_ids=evidence_document_ids,
+                # The model can reject off-topic text itself, so do not pre-filter for it.
+                require_keyword=self.assessment_engine.judge is None,
             )
 
             # Perform zero-trust assurance assessment
-            assessment = self.assessment_engine.evaluate_requirement(
+            assessment = self.assessment_engine.evaluate_with_judge(
                 req=req,
                 candidate_evidence=candidate_evidence,
                 control_objectives=control_objectives,

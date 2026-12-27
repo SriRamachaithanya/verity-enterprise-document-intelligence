@@ -10,11 +10,88 @@ from src.compliance.models import (
 logger = logging.getLogger(__name__)
 
 
+# Best label wins when a requirement has several candidate passages.
+LABEL_ORDER = {"IN_PLACE": 0, "POLICY_ONLY": 1, "NOT_DONE": 2, "UNRELATED": 3}
+MAX_JUDGED_PASSAGES = 5
+
+
 class ComplianceAssessmentEngine:
     """
     Evaluates candidate evidence against regulatory requirements and assigns
     coverage status adhering strictly to assurance tier rules.
     """
+
+    def __init__(self, judge: Any | None = None) -> None:
+        self.judge = judge
+
+    def evaluate_with_judge(
+        self,
+        req: dict[str, Any],
+        candidate_evidence: list[EvidenceItem],
+        control_objectives: list[str] | None = None,
+        previous_evaluation: dict[str, Any] | None = None,
+    ) -> ComplianceAssessmentResult:
+        """Use the model's reading of each passage. Falls back to keyword rules."""
+        rules = self.evaluate_requirement(
+            req,
+            [e for e in candidate_evidence if e.keyword_match],
+            control_objectives,
+            previous_evaluation,
+        )
+        # Keep the rules' handling of injection attempts: never let the model judge those.
+        if not self.judge or not candidate_evidence or candidate_evidence[0].is_adversarial_suspect:
+            return rules
+
+        verdicts = []
+        for item in candidate_evidence[:MAX_JUDGED_PASSAGES]:
+            if item.is_adversarial_suspect:
+                continue
+            verdict = self.judge.judge(req, item.quote)
+            if verdict is None:
+                return rules
+            label, reason = verdict
+            # Policy wording alone is never COVERED, whatever the model says.
+            if label == "IN_PLACE" and item.category == EvidenceCategory.POLICY_DOCUMENTATION:
+                label = "POLICY_ONLY"
+            # A passage sharing no word with the control must show it in place to count.
+            if not item.keyword_match and label == "POLICY_ONLY":
+                label = "UNRELATED"
+            verdicts.append((LABEL_ORDER[label], item, (label, reason)))
+
+        if not verdicts:
+            return rules
+        _, best, (label, reason) = min(verdicts, key=lambda v: v[0])
+        code = rules.requirement_code
+        update: dict[str, Any] = {
+            "evidence": best,
+            "additional_evidence": [e for e in candidate_evidence if e is not best],
+            "evidence_category": best.category,
+            "assessment_rationale": f"Model judged the passage {label}: {reason}",
+            "human_review_required": True,
+        }
+        if label == "IN_PLACE":
+            update.update(
+                status="COVERED", confidence_score=0.8, gap=None,
+                assurance_level="Model-judged: in place",
+                recommendation=f"Auditor to confirm the evidence for {code}.",
+            )
+        elif label == "POLICY_ONLY":
+            update.update(
+                status="PARTIALLY_COVERED", confidence_score=0.7,
+                assurance_level="Policy Documentation",
+                gap=f"A rule exists for {code}, but no proof it is carried out.",
+                recommendation=f"Provide configuration exports or logs for {code}.",
+            )
+        else:
+            update.update(
+                status="MISSING", confidence_score=0.7, evidence=None,
+                assurance_level="None", evidence_category=EvidenceCategory.NONE,
+                gap=f"No passage shows {code} is in place. Closest passage judged {label}.",
+                recommendation=f"Implement {code} and keep records that show it works.",
+            )
+        previous = rules.previous_status
+        update["status_changed"] = bool(previous and previous != update["status"])
+        return rules.model_copy(update=update)
 
     def evaluate_requirement(
         self,
