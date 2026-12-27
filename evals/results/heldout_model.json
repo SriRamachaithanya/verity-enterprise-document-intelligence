@@ -1,0 +1,38 @@
+{
+  "search": {
+    "questions": 15,
+    "hit_at_1": 0.933,
+    "hit_at_5": 1.0,
+    "mrr": 0.967,
+    "unanswerable_that_still_returned_passages": "5/5"
+  },
+  "compliance": {
+    "cases": 15,
+    "accuracy": 0.8,
+    "correct_by_kind": {
+      "real": "4/5",
+      "policy": "2/3",
+      "negated": "3/3",
+      "planned": "2/2",
+      "unrelated": "1/2"
+    },
+    "false_covered": 2,
+    "wrong": [
+      {
+        "id": "CC6.7-real",
+        "expected": "COVERED",
+        "got": "MISSING"
+      },
+      {
+        "id": "CC6.7-policy",
+        "expected": "PARTIALLY_COVERED",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC8.1-unrelated",
+        "expected": "MISSING",
+        "got": "COVERED"
+      }
+    ]
+  }
+}

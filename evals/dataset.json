@@ -1,0 +1,264 @@
+{
+  "documents": {
+    "mfa": "Multi-factor authentication is enforced in Okta for every employee. Staff sign in with a FIDO2 security key or an authenticator app.",
+    "passwords": "Passwords must be at least 14 characters long. The company password manager generates and stores them.",
+    "offboarding": "When someone leaves, IT disables their accounts within 4 hours and collects the laptop within 5 business days.",
+    "encryption": "Customer databases are encrypted at rest with AES-256. Keys are held in AWS KMS and rotate every 90 days.",
+    "tls": "All public endpoints accept TLS 1.2 or newer. Plain HTTP requests are redirected to HTTPS.",
+    "firewall": "The production network denies inbound traffic by default. Only the load balancer is reachable from the internet.",
+    "scanning": "Container images are scanned on every build. Critical vulnerabilities are patched within 7 days.",
+    "pentest": "An outside firm performs a penetration test once a year. The last report listed two medium findings.",
+    "changes": "Each production change needs a pull request, one peer approval and a passing test run before deployment.",
+    "backups": "Databases are backed up every night and copies are kept for 35 days. A restore is rehearsed each quarter.",
+    "incidents": "The on-call engineer acknowledges a critical incident within 15 minutes and opens an incident channel.",
+    "retention": "Customer records are deleted 90 days after a contract ends. Application logs are kept for one year.",
+    "vendors": "New vendors that handle customer data complete a security questionnaire before the contract is signed.",
+    "training": "Every employee completes security awareness training when hired and again each year."
+  },
+  "search": [
+    {
+      "question": "How do employees prove who they are when signing in?",
+      "doc": "mfa"
+    },
+    {
+      "question": "What is the minimum password length?",
+      "doc": "passwords"
+    },
+    {
+      "question": "How fast is access removed after someone quits?",
+      "doc": "offboarding"
+    },
+    {
+      "question": "How is stored customer data protected?",
+      "doc": "encryption"
+    },
+    {
+      "question": "How often are encryption keys rotated?",
+      "doc": "encryption"
+    },
+    {
+      "question": "Which TLS version do our public endpoints require?",
+      "doc": "tls"
+    },
+    {
+      "question": "What can be reached from the internet?",
+      "doc": "firewall"
+    },
+    {
+      "question": "How quickly do we fix critical vulnerabilities?",
+      "doc": "scanning"
+    },
+    {
+      "question": "Who tests our systems for weaknesses each year?",
+      "doc": "pentest"
+    },
+    {
+      "question": "What is required before code goes to production?",
+      "doc": "changes"
+    },
+    {
+      "question": "How long do we keep database backups?",
+      "doc": "backups"
+    },
+    {
+      "question": "How soon must an on-call engineer respond to an outage?",
+      "doc": "incidents"
+    },
+    {
+      "question": "When is a former customer's data erased?",
+      "doc": "retention"
+    },
+    {
+      "question": "How do we check a new supplier's security?",
+      "doc": "vendors"
+    },
+    {
+      "question": "How often do staff take security training?",
+      "doc": "training"
+    }
+  ],
+  "unanswerable": [
+    "What is the parental leave policy?",
+    "How much is the annual travel budget?",
+    "Which office has the most parking spaces?",
+    "What is our dividend policy?",
+    "Who won the company football match?"
+  ],
+  "compliance": [
+    {
+      "id": "CC6.1-real",
+      "control": "CC6.1",
+      "kind": "real",
+      "text": "Logical access: multi-factor authentication is enforced in Okta for all staff, and sign-in logs are reviewed weekly.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC6.1-policy",
+      "control": "CC6.1",
+      "kind": "policy",
+      "text": "Logical access policy: all personnel must use multi-factor authentication.",
+      "expected": "PARTIALLY_COVERED"
+    },
+    {
+      "id": "CC6.1-negated",
+      "control": "CC6.1",
+      "kind": "negated",
+      "text": "Logical access: we do not enforce multi-factor authentication. Sign-in logs are not reviewed.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.1-planned",
+      "control": "CC6.1",
+      "kind": "planned",
+      "text": "Logical access: we plan to have multi-factor authentication enforced next year. Nothing is configured yet.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.1-unrelated",
+      "control": "CC6.1",
+      "kind": "unrelated",
+      "text": "Logical access to the car park is by paper permit. The permit log is reviewed monthly.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.6-real",
+      "control": "CC6.6",
+      "kind": "real",
+      "text": "Boundary protection and encryption: the firewall is configured to deny by default and AES-256 is enforced at rest. Alerts are monitored daily.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC6.6-policy",
+      "control": "CC6.6",
+      "kind": "policy",
+      "text": "Encryption policy: boundary protection and encryption must be applied to all systems.",
+      "expected": "PARTIALLY_COVERED"
+    },
+    {
+      "id": "CC6.6-negated",
+      "control": "CC6.6",
+      "kind": "negated",
+      "text": "Encryption: customer data is not encrypted and no firewall is configured.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.6-planned",
+      "control": "CC6.6",
+      "kind": "planned",
+      "text": "Encryption: a firewall and AES-256 encryption are proposed but have not been deployed.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.6-unrelated",
+      "control": "CC6.6",
+      "kind": "unrelated",
+      "text": "Encryption of the holiday gift list is discussed quarterly by the social committee.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.7-real",
+      "control": "CC6.7",
+      "kind": "real",
+      "text": "Transmission security: TLS 1.3 is enforced on every endpoint and certificate logs are monitored.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC6.7-policy",
+      "control": "CC6.7",
+      "kind": "policy",
+      "text": "Transmission security standard: data transmission shall use secure channels.",
+      "expected": "PARTIALLY_COVERED"
+    },
+    {
+      "id": "CC6.7-negated",
+      "control": "CC6.7",
+      "kind": "negated",
+      "text": "Transmission security: TLS is not enforced. Some transfers still use unencrypted FTP.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.7-planned",
+      "control": "CC6.7",
+      "kind": "planned",
+      "text": "Transmission security: we intend to have TLS 1.3 enforced by next quarter; it is not deployed today.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.7-unrelated",
+      "control": "CC6.7",
+      "kind": "unrelated",
+      "text": "The transmission in the delivery van was repaired and the service report was filed.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC7.1-real",
+      "control": "CC7.1",
+      "kind": "real",
+      "text": "Vulnerability management: automated scans are configured on every build and findings are reviewed weekly.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC7.1-policy",
+      "control": "CC7.1",
+      "kind": "policy",
+      "text": "Vulnerability management policy: teams should remediate each vulnerability promptly.",
+      "expected": "PARTIALLY_COVERED"
+    },
+    {
+      "id": "CC7.1-negated",
+      "control": "CC7.1",
+      "kind": "negated",
+      "text": "Vulnerability management: no scanning is configured and findings have never been reviewed.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC7.1-planned",
+      "control": "CC7.1",
+      "kind": "planned",
+      "text": "Vulnerability detection: automated scanning will be deployed later. No reports exist yet.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC7.1-unrelated",
+      "control": "CC7.1",
+      "kind": "unrelated",
+      "text": "The counsellor led a monthly session on emotional vulnerability and management styles.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC8.1-real",
+      "control": "CC8.1",
+      "kind": "real",
+      "text": "Change management: branch protection is configured so every change needs approval, and deployment logs are audited.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC8.1-policy",
+      "control": "CC8.1",
+      "kind": "policy",
+      "text": "Change management policy: every change must be authorised before release.",
+      "expected": "PARTIALLY_COVERED"
+    },
+    {
+      "id": "CC8.1-negated",
+      "control": "CC8.1",
+      "kind": "negated",
+      "text": "Change management: changes are not approved or tested, and no deployment log is kept.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC8.1-planned",
+      "control": "CC8.1",
+      "kind": "planned",
+      "text": "Change management: an approval step is planned. Engineers currently push straight to production.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC8.1-unrelated",
+      "control": "CC8.1",
+      "kind": "unrelated",
+      "text": "Change for the vending machine is kept at reception; authorization is not needed.",
+      "expected": "MISSING"
+    }
+  ]
+}

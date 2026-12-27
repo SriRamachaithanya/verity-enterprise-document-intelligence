@@ -1,0 +1,98 @@
+{
+  "search": {
+    "questions": 15,
+    "hit_at_1": 0.867,
+    "hit_at_5": 1.0,
+    "mrr": 0.933,
+    "unanswerable_that_still_returned_passages": "5/5"
+  },
+  "compliance": {
+    "cases": 25,
+    "accuracy": 0.4,
+    "correct_by_kind": {
+      "real": "5/5",
+      "policy": "5/5",
+      "negated": "0/5",
+      "planned": "0/5",
+      "unrelated": "0/5"
+    },
+    "false_covered": 9,
+    "wrong": [
+      {
+        "id": "CC6.1-negated",
+        "expected": "MISSING",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC6.1-planned",
+        "expected": "MISSING",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC6.1-unrelated",
+        "expected": "MISSING",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC6.6-negated",
+        "expected": "MISSING",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC6.6-planned",
+        "expected": "MISSING",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC6.6-unrelated",
+        "expected": "MISSING",
+        "got": "PARTIALLY_COVERED"
+      },
+      {
+        "id": "CC6.7-negated",
+        "expected": "MISSING",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC6.7-planned",
+        "expected": "MISSING",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC6.7-unrelated",
+        "expected": "MISSING",
+        "got": "PARTIALLY_COVERED"
+      },
+      {
+        "id": "CC7.1-negated",
+        "expected": "MISSING",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC7.1-planned",
+        "expected": "MISSING",
+        "got": "COVERED"
+      },
+      {
+        "id": "CC7.1-unrelated",
+        "expected": "MISSING",
+        "got": "PARTIALLY_COVERED"
+      },
+      {
+        "id": "CC8.1-negated",
+        "expected": "MISSING",
+        "got": "PARTIALLY_COVERED"
+      },
+      {
+        "id": "CC8.1-planned",
+        "expected": "MISSING",
+        "got": "PARTIALLY_COVERED"
+      },
+      {
+        "id": "CC8.1-unrelated",
+        "expected": "MISSING",
+        "got": "PARTIALLY_COVERED"
+      }
+    ]
+  }
+}

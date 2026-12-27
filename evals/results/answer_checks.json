@@ -1,0 +1,18 @@
+{
+  "rules_only": {
+    "bad_answers_caught": "3/9",
+    "good_answers_wrongly_rejected": "0/7"
+  },
+  "rules_and_model": {
+    "bad_answers_caught": "7/9",
+    "good_answers_wrongly_rejected": "0/7"
+  },
+  "live_answerable": {
+    "model answer shown": 13,
+    "rejected, quotes shown": 2
+  },
+  "live_unanswerable": {
+    "model answer shown": 1,
+    "rejected, quotes shown": 4
+  }
+}

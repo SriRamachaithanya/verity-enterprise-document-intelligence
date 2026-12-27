@@ -1,0 +1,194 @@
+{
+  "documents": {
+    "mfa": "Multi-factor authentication is enforced in Okta for every employee. Staff sign in with a FIDO2 security key or an authenticator app.",
+    "passwords": "Passwords must be at least 14 characters long. The company password manager generates and stores them.",
+    "offboarding": "When someone leaves, IT disables their accounts within 4 hours and collects the laptop within 5 business days.",
+    "encryption": "Customer databases are encrypted at rest with AES-256. Keys are held in AWS KMS and rotate every 90 days.",
+    "tls": "All public endpoints accept TLS 1.2 or newer. Plain HTTP requests are redirected to HTTPS.",
+    "firewall": "The production network denies inbound traffic by default. Only the load balancer is reachable from the internet.",
+    "scanning": "Container images are scanned on every build. Critical vulnerabilities are patched within 7 days.",
+    "pentest": "An outside firm performs a penetration test once a year. The last report listed two medium findings.",
+    "changes": "Each production change needs a pull request, one peer approval and a passing test run before deployment.",
+    "backups": "Databases are backed up every night and copies are kept for 35 days. A restore is rehearsed each quarter.",
+    "incidents": "The on-call engineer acknowledges a critical incident within 15 minutes and opens an incident channel.",
+    "retention": "Customer records are deleted 90 days after a contract ends. Application logs are kept for one year.",
+    "vendors": "New vendors that handle customer data complete a security questionnaire before the contract is signed.",
+    "training": "Every employee completes security awareness training when hired and again each year."
+  },
+  "search": [
+    {
+      "question": "How do employees prove who they are when signing in?",
+      "doc": "mfa"
+    },
+    {
+      "question": "What is the minimum password length?",
+      "doc": "passwords"
+    },
+    {
+      "question": "How fast is access removed after someone quits?",
+      "doc": "offboarding"
+    },
+    {
+      "question": "How is stored customer data protected?",
+      "doc": "encryption"
+    },
+    {
+      "question": "How often are encryption keys rotated?",
+      "doc": "encryption"
+    },
+    {
+      "question": "Which TLS version do our public endpoints require?",
+      "doc": "tls"
+    },
+    {
+      "question": "What can be reached from the internet?",
+      "doc": "firewall"
+    },
+    {
+      "question": "How quickly do we fix critical vulnerabilities?",
+      "doc": "scanning"
+    },
+    {
+      "question": "Who tests our systems for weaknesses each year?",
+      "doc": "pentest"
+    },
+    {
+      "question": "What is required before code goes to production?",
+      "doc": "changes"
+    },
+    {
+      "question": "How long do we keep database backups?",
+      "doc": "backups"
+    },
+    {
+      "question": "How soon must an on-call engineer respond to an outage?",
+      "doc": "incidents"
+    },
+    {
+      "question": "When is a former customer's data erased?",
+      "doc": "retention"
+    },
+    {
+      "question": "How do we check a new supplier's security?",
+      "doc": "vendors"
+    },
+    {
+      "question": "How often do staff take security training?",
+      "doc": "training"
+    }
+  ],
+  "unanswerable": [
+    "What is the parental leave policy?",
+    "How much is the annual travel budget?",
+    "Which office has the most parking spaces?",
+    "What is our dividend policy?",
+    "Who won the company football match?"
+  ],
+  "compliance": [
+    {
+      "id": "CC6.1-real",
+      "control": "CC6.1",
+      "kind": "real",
+      "text": "Access to production requires a hardware security key; the identity team checks login records every Monday.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC6.1-policy",
+      "control": "CC6.1",
+      "kind": "policy",
+      "text": "Staff shall protect their accounts with a second authentication factor.",
+      "expected": "PARTIALLY_COVERED"
+    },
+    {
+      "id": "CC6.1-negated",
+      "control": "CC6.1",
+      "kind": "negated",
+      "text": "Multi-factor login has been switched off for the engineering accounts.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.6-real",
+      "control": "CC6.6",
+      "kind": "real",
+      "text": "Every storage volume uses AES-256 encryption and the firewall rules were verified last month.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC6.6-planned",
+      "control": "CC6.6",
+      "kind": "planned",
+      "text": "Database encryption is on the roadmap for the second half of the year.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.6-unrelated",
+      "control": "CC6.6",
+      "kind": "unrelated",
+      "text": "The boundary wall around the office was painted and the protection film replaced.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.7-real",
+      "control": "CC6.7",
+      "kind": "real",
+      "text": "Our gateway rejects any connection below TLS 1.2, and handshake failures are logged.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC6.7-negated",
+      "control": "CC6.7",
+      "kind": "negated",
+      "text": "The legacy partner feed is still sent over plain HTTP without TLS.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC6.7-policy",
+      "control": "CC6.7",
+      "kind": "policy",
+      "text": "All transfers of customer data should use an encrypted channel.",
+      "expected": "PARTIALLY_COVERED"
+    },
+    {
+      "id": "CC7.1-real",
+      "control": "CC7.1",
+      "kind": "real",
+      "text": "A scanner runs against all servers each night and tickets are opened for every finding.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC7.1-negated",
+      "control": "CC7.1",
+      "kind": "negated",
+      "text": "No one has run a vulnerability scan or penetration test this year.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC7.1-planned",
+      "control": "CC7.1",
+      "kind": "planned",
+      "text": "We are evaluating scanning tools and expect to pick one in the spring.",
+      "expected": "MISSING"
+    },
+    {
+      "id": "CC8.1-real",
+      "control": "CC8.1",
+      "kind": "real",
+      "text": "A merge is blocked until a second engineer approves it and the tests pass.",
+      "expected": "COVERED"
+    },
+    {
+      "id": "CC8.1-policy",
+      "control": "CC8.1",
+      "kind": "policy",
+      "text": "Changes to production must be tested and approved.",
+      "expected": "PARTIALLY_COVERED"
+    },
+    {
+      "id": "CC8.1-unrelated",
+      "control": "CC8.1",
+      "kind": "unrelated",
+      "text": "Our change of address was approved by the post office.",
+      "expected": "MISSING"
+    }
+  ]
+}
