@@ -18,6 +18,8 @@ from src.agent.models import ToolExecutionResult
 logger = logging.getLogger(__name__)
 
 DEFAULT_TOOL_TIMEOUT_SECONDS = 8.0
+# These tools call the local model once per passage.
+SLOW_TOOLS = {"evaluate_compliance": 30.0, "gap_analysis": 30.0}
 
 
 class MCPClientManager:
@@ -107,12 +109,13 @@ class MCPClientManager:
         self,
         tool_name: str,
         arguments: dict[str, Any],
-        timeout: float = DEFAULT_TOOL_TIMEOUT_SECONDS,
+        timeout: float | None = None,
     ) -> ToolExecutionResult:
         """
         Execute an approved MCP tool over STDIO with timeout and error containment.
         """
         start_time = time.perf_counter()
+        timeout = timeout or SLOW_TOOLS.get(tool_name, DEFAULT_TOOL_TIMEOUT_SECONDS)
 
         if not self.is_connected or not self.session:
             return ToolExecutionResult(

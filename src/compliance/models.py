@@ -45,6 +45,10 @@ class EvidenceItem(BaseModel):
         default=0.0,
         description="Heuristic quality score based on structure, keywords, and assurance",
     )
+    keyword_match: bool = Field(
+        default=True,
+        description="Passage contains the control code or a word from its title",
+    )
     is_adversarial_suspect: bool = Field(
         default=False,
         description="Flag indicating suspicious prompt injection or override language",

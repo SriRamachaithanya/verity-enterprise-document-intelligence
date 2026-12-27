@@ -46,6 +46,7 @@ class RequirementMapper:
         req: dict[str, Any],
         top_k: int = 5,
         allowed_document_ids: list[str] | None = None,
+        require_keyword: bool = True,
     ) -> list[EvidenceItem]:
         """
         Execute hybrid search and filter/rank candidate chunks for a specific requirement.
@@ -80,7 +81,8 @@ class RequirementMapper:
 
             # Strict guard: candidate chunk must have topical relevance
             # Either explicit requirement code match or at least one title keyword match
-            if not (code_matched or kw_overlap_count >= 1):
+            matched = code_matched or kw_overlap_count >= 1
+            if require_keyword and not matched:
                 continue
 
             chunk_dict = {
@@ -93,6 +95,7 @@ class RequirementMapper:
                 "content": r.content,
             }
             ev_item = self.classifier.evaluate_chunk(chunk_dict, rrf_score=r.rrf_score)
+            ev_item.keyword_match = matched
             evidence_items.append(ev_item)
 
         # Sort candidate evidence: primarily by hybrid retrieval score, secondary by quality

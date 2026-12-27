@@ -5,6 +5,7 @@ from threading import RLock
 from src.agent.orchestrator import AgentOrchestrator
 from src.api.config import get_api_config
 from src.compliance.engine import ComplianceIntelligenceEngine
+from src.compliance.llm_judge import default_judge
 from src.indexing.embedding_service import EmbeddingService, get_embedding_service
 from src.indexing.hybrid_search import HybridSearchEngine
 from src.indexing.ingestion_pipeline import IngestionPipeline
@@ -76,6 +77,7 @@ def get_compliance_engine() -> ComplianceIntelligenceEngine:
             _compliance_engine = ComplianceIntelligenceEngine(
                 db=get_db(),
                 hybrid_engine=get_hybrid_search(),
+                judge=default_judge(),
             )
         return _compliance_engine
 
