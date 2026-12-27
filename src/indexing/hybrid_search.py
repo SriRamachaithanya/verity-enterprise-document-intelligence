@@ -95,10 +95,14 @@ class HybridSearchEngine:
             rrf_scores[cid] = score
 
         # Sort candidate chunk IDs by descending RRF score
+        # Ties go to the better dense rank, then the better keyword rank.
         sorted_chunk_ids = sorted(
             all_chunk_ids,
-            key=lambda cid: rrf_scores[cid],
-            reverse=True,
+            key=lambda cid: (
+                -rrf_scores[cid],
+                dense_ranks.get(cid, pool_size + 1),
+                lexical_ranks.get(cid, pool_size + 1),
+            ),
         )[:top_k]
 
         # ---------------------------------------------------------------------
